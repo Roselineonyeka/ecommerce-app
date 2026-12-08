@@ -24,3 +24,19 @@ export async function getProducts(): Promise<Product[]> {
 
   return data ?? [];
 }
+
+export async function getProductsByCategory(
+  category: string,
+): Promise<Product[]> {
+  const { data, error } = await supabase
+    .from("products")
+    .select("*")
+    .ilike("category", category)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw error;
+  }
+
+  return data ?? [];
+}

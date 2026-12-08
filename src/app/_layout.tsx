@@ -51,14 +51,17 @@ function RootLayoutNav() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(tabs)" />
-      <Stack.Screen
+      {/* <Stack.Screen
         name="all-categories"
         options={{ headerShown: true, title: "All Categories" }}
       />
       <Stack.Screen
         name="category/[id]"
         options={{ headerShown: true, title: "Category" }}
-      />
+      /> */}
+
+      <Stack.Screen name="all-categories" options={{ headerShown: false }} />
+      <Stack.Screen name="category/[id]" options={{ headerShown: false }} />
     </Stack>
   );
 }
